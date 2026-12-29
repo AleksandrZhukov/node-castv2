@@ -11,11 +11,13 @@ This module is an implementation of the Chromecast CASTV2 protocol over TLS. The
 
 The module provides both a `Client` and a `Server` implementation of the low-level protocol. The server is (sadly) pretty useless because device authentication gets in the way for now (and maybe for good). The client still allows you to connect and exchange messages with a Chromecast dongle without any restriction. 
 
+This is a fork of [thibauts/node-castv2](https://github.com/thibauts/node-castv2) with current dependencies. The API is unchanged. The protobuf schema is compiled ahead of time into `lib/cast_channel.js`, so the module does not read `cast_channel.proto` at startup and works in bundles and single-file executables. After you edit the `.proto` file, run `npm run build:proto`.
+
 Installation
 ------------
 
 ```bash
-$ npm install castv2
+$ npm install github:AleksandrZhukov/node-castv2
 ```
 
 On windows, to avoid native modules dependencies, use

@@ -1,23 +1,30 @@
 {
   "name": "castv2",
-  "version": "0.1.10",
+  "version": "0.2.0",
   "description": "An implementation of the Chromecast CASTV2 protocol",
   "author": "thibauts",
   "license": "MIT",
   "main": "index.js",
   "dependencies": {
-    "debug": "^4.1.1",
-    "protobufjs": "^6.8.8"
+    "debug": "^4.4.3",
+    "protobufjs": "^8.8.1"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 0"
+    "build:proto": "pbjs -t static-module -w commonjs -r castv2 --no-create --no-verify --no-delimited --no-typeurl --no-service -o lib/cast_channel.js lib/cast_channel.proto",
+    "test": "node --test --test-timeout=10000"
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/thibauts/node-castv2.git"
+    "url": "git+https://github.com/AleksandrZhukov/node-castv2.git"
   },
   "keywords": [
     "chromecast",
     "castv2"
-  ]
+  ],
+  "devDependencies": {
+    "protobufjs-cli": "^2.7.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
